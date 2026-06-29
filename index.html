@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyMate — Russian Proficiency Test Level 4 (ロシア語能力検定4級) · AI Practice Hub</title>
+<style>
+  :root{--bg:#0e1117;--bg2:#161b22;--card:#1b2230;--line:#2a3343;--text:#e8edf3;--muted:#9aa7b8;--accent:#e23b3b;--accent2:#2f6df6;--gold:#e8b53b;--green:#37b06a;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;z-index:50;background:rgba(14,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:12px 18px;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:18px;margin-right:auto;display:flex;align-items:center;gap:8px}
+  .brand .flag{background:linear-gradient(180deg,#fff 33%,#0039A6 33% 66%,#D52B1E 66%);width:26px;height:18px;border-radius:3px;display:inline-block;border:1px solid #333}
+  nav a.navlink{padding:7px 10px;border-radius:8px;color:var(--muted);font-size:14px;cursor:pointer}
+  nav a.navlink:hover{color:#fff;background:var(--bg2)}
+  .langtoggle{border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--text);padding:6px 12px;font-size:13px;cursor:pointer;font-weight:700}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  section.block{padding:54px 0;border-bottom:1px solid var(--line)}
+  h1{font-size:34px;line-height:1.35;margin:0 0 14px}
+  h2{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .hero{padding:60px 0 40px}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:999px;margin-bottom:18px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:10px;font-weight:700;border:none;cursor:pointer;font-size:15px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn:active{transform:translateY(1px)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px}
+  .stat b{display:block;font-size:26px}
+  .stat span{color:var(--muted);font-size:13px}
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:880px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card .ic{font-size:26px}.card h3{margin:10px 0 4px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+  .pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:10px}
+  .secbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .secbtn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;color:var(--text);font-size:14px;font-weight:600}
+  .secbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .genbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;background:linear-gradient(90deg,rgba(47,109,246,.12),transparent);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .genbar .inf{font-size:13px;color:var(--muted)}
+  .examcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:230px}
+  .qmeta{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .qtext{font-size:20px;margin:6px 0 16px}.qtext .ru{font-size:22px}
+  .opts{display:grid;gap:10px}
+  .opt{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);cursor:pointer;font-size:17px;display:flex;gap:10px;align-items:center}
+  .opt:hover{border-color:var(--accent2)}
+  .opt.correct{background:rgba(55,176,106,.16);border-color:var(--green)}
+  .opt.wrong{background:rgba(226,59,59,.16);border-color:var(--accent)}
+  .opt .k{width:24px;height:24px;border-radius:6px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted);flex:none}
+  .exp{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg2);border-left:3px solid var(--gold);font-size:14px;display:none}
+  .exp.show{display:block}
+  .examnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+  .progress{height:7px;background:var(--bg2);border-radius:999px;overflow:hidden;flex:1;min-width:140px}
+  .progress>i{display:block;height:100%;background:var(--accent);width:0%}
+  .score{font-weight:700}
+  textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;font-family:inherit;resize:vertical}
+  .model{margin-top:12px;padding:14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);display:none}
+  .model.show{display:block}.model .ru{font-size:18px}
+  .reciter{font-size:22px;line-height:2;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .muted{color:var(--muted)}
+  .price li{margin:6px 0;color:var(--muted);font-size:14px;list-style:none}
+  .price ul{padding:0;margin:12px 0}.price .amt{font-size:28px;font-weight:800}
+  .price .card.popular{border-color:var(--accent);position:relative}
+  .price .badge{position:absolute;top:-12px;left:18px;background:var(--accent);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+  .dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:700px){.dash{grid-template-columns:1fr 1fr}}
+  .kpi b{font-size:24px;display:block}
+  .bar{height:10px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--accent2)}
+  .chat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:280px;overflow:auto}
+  .msg{margin:8px 0}.msg b{color:var(--accent2)}
+  .inrow{display:flex;gap:8px;margin-top:10px}
+  .inrow input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}
+  footer{padding:30px 0;color:var(--muted);font-size:13px}
+  .hide{display:none}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent2);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:99}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <div class="brand"><span class="flag"></span>PolyMate <span class="muted" style="font-weight:600;font-size:13px" data-k="brandsub"></span></div>
+  <a class="navlink" data-k="nav_home" onclick="go('home')"></a>
+  <a class="navlink" data-k="nav_exam" onclick="go('exam')"></a>
+  <a class="navlink" data-k="nav_ai" onclick="go('ai')"></a>
+  <a class="navlink" data-k="nav_com" onclick="go('community')"></a>
+  <a class="navlink" data-k="nav_price" onclick="go('pricing')"></a>
+  <a class="navlink" data-k="nav_dash" onclick="go('dash')"></a>
+  <button class="langtoggle" id="langBtn" onclick="toggleLang()">EN</button>
+</nav></header>
+
+<div id="home">
+<div class="wrap hero">
+  <div class="tag" data-k="hero_tag"></div>
+  <h1 data-k="hero_h1"></h1>
+  <p class="sub" style="max-width:680px" data-k="hero_sub"></p>
+  <div class="row"><button class="btn" data-k="hero_btn1" onclick="go('exam')"></button>
+    <button class="btn ghost" data-k="hero_btn2" onclick="go('ai')"></button></div>
+  <div class="stats">
+    <div class="stat"><b>∞</b><span data-k="st_inf"></span></div>
+    <div class="stat"><b>75</b><span data-k="st_75"></span></div>
+    <div class="stat"><b>4</b><span data-k="st_4"></span></div>
+    <div class="stat"><b>1/10</b><span data-k="st_price"></span></div>
+  </div>
+</div>
+<section class="block"><div class="wrap">
+  <h2 data-k="sec_h2"></h2><p class="sub" data-k="sec_sub"></p>
+  <div class="grid g4">
+    <div class="card"><div class="ic">📖</div><h3 data-k="c_gram_t"></h3><p data-k="c_gram_d"></p><span class="pill" data-k="c_gram_p"></span></div>
+    <div class="card"><div class="ic">🇷🇺</div><h3 data-k="c_rja_t"></h3><p data-k="c_rja_d"></p><span class="pill" data-k="c_rja_p"></span></div>
+    <div class="card"><div class="ic">🇯🇵</div><h3 data-k="c_jru_t"></h3><p data-k="c_jru_d"></p><span class="pill" data-k="c_jru_p"></span></div>
+    <div class="card"><div class="ic">🎙️</div><h3 data-k="c_read_t"></h3><p data-k="c_read_d"></p><span class="pill" data-k="c_read_p"></span></div>
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2 data-k="ai_h2"></h2><p class="sub" data-k="ai_sub"></p>
+  <div class="grid g3">
+    <div class="card"><div class="ic">♾️</div><h3 data-k="t_gen_t"></h3><p data-k="t_gen_d"></p></div>
+    <div class="card"><div class="ic">🔧</div><h3 data-k="t_gc_t"></h3><p data-k="t_gc_d"></p></div>
+    <div class="card"><div class="ic">💡</div><h3 data-k="t_ex_t"></h3><p data-k="t_ex_d"></p></div>
+    <div class="card"><div class="ic">💬</div><h3 data-k="t_tut_t"></h3><p data-k="t_tut_d"></p></div>
+    <div class="card"><div class="ic">🗣️</div><h3 data-k="t_sp_t"></h3><p data-k="t_sp_d"></p></div>
+    <div class="card"><div class="ic">📊</div><h3 data-k="t_an_t"></h3><p data-k="t_an_d"></p></div>
+  </div>
+</div></section>
+</div>
+
+<div id="exam" class="hide"><section class="block"><div class="wrap">
+  <h2 data-k="ex_h2"></h2><p class="sub" data-k="ex_sub"></p>
+  <div class="secbtns" id="secbtns"></div>
+  <div class="genbar"><button class="btn" style="padding:9px 14px;font-size:14px" id="genBtn" onclick="genSet()">♾️ <span data-k="gen_btn"></span></button><span class="inf" id="genInf"></span></div>
+  <div id="examArea"></div>
+</div></section></div>
+
+<div id="ai" class="hide"><section class="block"><div class="wrap">
+  <h2 data-k="aip_h2"></h2><p class="sub" data-k="aip_sub"></p>
+  <div class="grid g2">
+    <div class="card"><h3 data-k="t_gc_t2"></h3><p class="muted" style="font-size:13px" data-k="t_gc_hint"></p>
+      <textarea id="gcIn" rows="2">Я читать книга вчера в парк.</textarea>
+      <div style="margin-top:10px"><button class="btn" data-k="b_fix" onclick="grammarCheck()"></button></div>
+      <div class="model" id="gcOut"></div></div>
+    <div class="card"><h3 data-k="t_ex_t2"></h3><p class="muted" style="font-size:13px" data-k="t_ex_hint"></p>
+      <textarea id="exIn" rows="2">Она интересуется русской музыкой.</textarea>
+      <div style="margin-top:10px"><button class="btn" data-k="b_explain" onclick="explainSent()"></button></div>
+      <div class="model" id="exOut"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 data-k="tut_h"></h3>
+    <div class="chat" id="chat"></div>
+    <div class="inrow"><input id="chatIn" data-kph="chat_ph" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" data-k="b_send" onclick="sendChat()"></button></div>
+  </div>
+</div></section></div>
+
+<div id="community" class="hide"><section class="block"><div class="wrap">
+  <h2 data-k="com_h2"></h2><p class="sub" data-k="com_sub"></p>
+  <div class="grid g2">
+    <div class="card"><h3 data-k="com_srv"></h3>
+      <p class="muted" style="font-size:13px">#падежи　#глаголы　#test-prep　#vocab　#pronunciation</p>
+      <div class="chat" id="comchat" style="margin-top:12px"></div></div>
+    <div class="card"><h3 data-k="com_rank_h"></h3><p class="muted" style="font-size:13px" data-k="com_rank_d"></p><div id="rank"></div></div>
+  </div>
+</div></section></div>
+
+<div id="pricing" class="hide"><section class="block"><div class="wrap">
+  <h2 data-k="pr_h2"></h2><p class="sub" data-k="pr_sub"></p>
+  <div class="grid g3 price" id="priceGrid"></div>
+  <p class="muted" style="font-size:13px;margin-top:16px" data-k="pr_note"></p>
+</div></section></div>
+
+<div id="dash" class="hide"><section class="block"><div class="wrap">
+  <h2 data-k="db_h2"></h2><p class="sub" data-k="db_sub"></p>
+  <div class="dash">
+    <div class="card kpi"><span class="muted" data-k="db_streak"></span><b>18</b></div>
+    <div class="card kpi"><span class="muted" data-k="db_total"></span><b id="kTotal">0</b></div>
+    <div class="card kpi"><span class="muted" data-k="db_acc"></span><b id="kAcc">—</b></div>
+    <div class="card kpi"><span class="muted" data-k="db_pred"></span><b id="kPred">—</b></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:16px" data-k="db_mastery"></h3><div id="mastery"></div></div>
+</div></section></div>
+
+<footer class="wrap"><span data-k="foot"></span></footer>
+<div class="toast" id="toast"></div>
+
+<script src="polymate_russian.data.js"></script>
+<script src="polymate_russian.engine.js"></script>
+</body>
+</html>
